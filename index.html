@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ======== Farcaster Frame Meta Tags ======== -->
+  <meta property="fc:frame" content="vNext" />
+  <meta property="fc:frame:image" content="https://base-dev-test05.vercel.app/og-image.png" />
+  <meta property="fc:frame:image:aspect_ratio" content="1.91:1" />
+  <meta property="fc:frame:button:1" content="✈️ Mint My Passport" />
+  <meta property="fc:frame:button:1:action" content="tx" />
+  <meta property="fc:frame:button:1:target" content="https://base-dev-test05.vercel.app/api/mint" />
+  <meta property="fc:frame:button:2" content="🗺️ View Collection" />
+  <meta property="fc:frame:button:2:action" content="link" />
+  <meta property="fc:frame:button:2:target" content="https://opensea.io/collection/base-traveler" />
+
+  <!-- Base.dev App Verification -->
+  <meta name="base:app_id" content="699ffb5dc66a772e1092e799" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Base Traveler Passport" />
+  <meta property="og:description" content="Mint your free onchain travel passport on Base. Every journey starts here." />
+  <meta property="og:image" content="https://base-dev-test05.vercel.app/og-image.png" />
+
+  <title>Base Traveler — Onchain Passport</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --deep-navy: #0A1628;
+      --gold: #C9A84C;
+      --gold-light: #E8D08A;
+      --rust: #B84A2A;
+      --sage: #4A7C59;
+      --sky: #2A6B9E;
+      --stamp-red: #CC3333;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--deep-navy);
+      color: var(--cream);
+      font-family: 'Courier Prime', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* Stars background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(1px 1px at 10% 20%, rgba(201,168,76,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 10%, rgba(201,168,76,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 35%, rgba(201,168,76,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 70%, rgba(201,168,76,0.6) 0%, transparent 100%),
+        radial-gradient(2px 2px at 45% 45%, rgba(255,255,255,0.2) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Globe SVG background */
+    .globe-bg {
+      position: fixed;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .header-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      padding: 6px 20px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 10vw, 96px);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--cream);
+      letter-spacing: -2px;
+    }
+
+    .header h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .header-sub {
+      margin-top: 20px;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: rgba(245,240,232,0.5);
+      text-transform: uppercase;
+    }
+
+    /* ===== PASSPORT CARD ===== */
+    .passport-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--gold);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 60px rgba(201,168,76,0.15), 0 0 0 8px rgba(201,168,76,0.05);
+      animation: fadeUp 0.9s 0.2s ease both;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .passport-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .passport-cover {
+      background: var(--deep-navy);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .passport-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(201,168,76,0.02) 30px,
+        rgba(201,168,76,0.02) 31px
+      );
+    }
+
+    .passport-emblem {
+      font-size: 64px;
+      line-height: 1;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .passport-cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .passport-country {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .passport-info {
+      background: var(--cream);
+      color: var(--deep-navy);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    .info-row {
+      border-bottom: 1px dashed rgba(10,22,40,0.2);
+      padding-bottom: 16px;
+    }
+
+    .info-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(10,22,40,0.4);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--deep-navy);
+    }
+
+    .info-value.monospace {
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+    }
+
+    /* Stamp */
+    .stamp {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      width: 80px;
+      height: 80px;
+      border: 3px solid var(--stamp-red);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-15deg);
+      opacity: 0.8;
+    }
+
+    .stamp-inner {
+      border: 1px solid var(--stamp-red);
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stamp-text {
+      font-size: 7px;
+      letter-spacing: 0.15em;
+      color: var(--stamp-red);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .stamp-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--stamp-red);
+    }
+
+    /* ===== STATS ROW ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--gold);
+      border: 2px solid var(--gold);
+      margin-bottom: 40px;
+      animation: fadeUp 0.9s 0.35s ease both;
+    }
+
+    .stat-box {
+      background: var(--deep-navy);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      counter-reset: none;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(245,240,232,0.4);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ===== MINT SECTION ===== */
+    .mint-section {
+      text-align: center;
+      animation: fadeUp 0.9s 0.5s ease both;
+    }
+
+    .mint-description {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(245,240,232,0.6);
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+
+    .mint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: var(--deep-navy);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 18px 48px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      box-shadow: 4px 4px 0 rgba(201,168,76,0.3);
+    }
+
+    .mint-btn:hover {
+      background: var(--gold-light);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgba(201,168,76,0.3);
+    }
+
+    .mint-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(201,168,76,0.3);
+    }
+
+    .mint-btn.loading {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .btn-icon { font-size: 18px; }
+
+    .mint-note {
+      margin-top: 16px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(245,240,232,0.3);
+      text-transform: uppercase;
+    }
+
+    /* ===== WALLET STATUS ===== */
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 14px 20px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+
+    .wallet-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 8px var(--sage);
+      animation: pulse 2s infinite;
+    }
+
+    .status-dot.disconnected { background: var(--rust); box-shadow: 0 0 8px var(--rust); animation: none; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .connect-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .connect-btn:hover { background: var(--gold); color: var(--deep-navy); }
+
+    /* ===== SUCCESS STATE ===== */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,22,40,0.95);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .success-overlay.show { display: flex; }
+
+    .success-icon { font-size: 80px; margin-bottom: 24px; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: rgba(245,240,232,0.6);
+      max-width: 400px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+    }
+
+    .share-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--deep-navy);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      text-decoration: none;
+      transition: all 0.2s;
+      margin: 8px;
+    }
+
+    .share-btn:hover { background: var(--gold-light); }
+
+    .share-btn.outline {
+      background: transparent;
+      border: 1px solid rgba(245,240,232,0.3);
+      color: rgba(245,240,232,0.6);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.1em;
+      animation: fadeUp 0.9s 0.6s ease both;
+    }
+
+    .built-on-base {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .base-logo {
+      width: 20px;
+      height: 20px;
+      background: var(--sky);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: white;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    /* Minted counter animation */
+    .count-up { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- SVG Globe Background -->
+  <svg class="globe-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="90" stroke="white" stroke-width="1"/>
+    <ellipse cx="100" cy="100" rx="50" ry="90" stroke="white" stroke-width="0.8"/>
+    <ellipse cx="100" cy="100" rx="90" ry="30" stroke="white" stroke-width="0.8"/>
+    <ellipse cx="100" cy="100" rx="90" ry="60" stroke="white" stroke-width="0.5"/>
+    <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="0.5"/>
+    <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="0.5"/>
+  </svg>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-badge">Base Network · Est. 2023</div>
+      <h1>BASE<br><span>Traveler</span></h1>
+      <p class="header-sub">The Onchain Passport Collection</p>
+    </header>
+
+    <!-- Wallet Bar -->
+    <div class="wallet-bar">
+      <div class="wallet-status">
+        <div class="status-dot disconnected" id="statusDot"></div>
+        <span id="walletLabel">Wallet not connected</span>
+      </div>
+      <button class="connect-btn" id="connectBtn" onclick="connectWallet()">
+        Connect Wallet
+      </button>
+    </div>
+
+    <!-- Passport Card -->
+    <div class="passport-wrapper">
+      <div class="passport-cover">
+        <div class="passport-emblem">🌐</div>
+        <div>
+          <div class="passport-cover-title">Republic of</div>
+          <div class="passport-country">Base<br>Network</div>
+        </div>
+      </div>
+      <div class="passport-info">
+        <div class="info-row">
+          <div class="info-label">Document Type</div>
+          <div class="info-value">Onchain Passport · NFT</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Issuing Authority</div>
+          <div class="info-value">Base Builder Program</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Network</div>
+          <div class="info-value">Base Mainnet · Chain ID 8453</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Holder</div>
+          <div class="info-value monospace" id="holderDisplay">— Connect Wallet —</div>
+        </div>
+
+        <!-- Stamp -->
+        <div class="stamp">
+          <div class="stamp-inner">
+            <div class="stamp-text">Entry</div>
+            <div class="stamp-year">2025</div>
+            <div class="stamp-text">Approved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="mintedCount">0</div>
+        <div class="stat-label">Passports Issued</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Supply</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">FREE</div>
+        <div class="stat-label">Mint Price</div>
+      </div>
+    </div>
+
+    <!-- Mint Section -->
+    <div class="mint-section">
+      <p class="mint-description">
+        Every journey on Base begins with a stamp. Claim your free onchain passport
+        and become a citizen of the world's fastest-growing L2.
+      </p>
+      <button class="mint-btn" id="mintBtn" onclick="handleMint()">
+        <span class="btn-icon">✈️</span>
+        Mint Your Passport
+      </button>
+      <p class="mint-note">Free · Only pay gas · ERC-721 on Base Mainnet</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="built-on-base">
+        <div class="base-logo">B</div>
+        <span>Built on Base</span>
+      </div>
+      <span>ERC-8021 · Builder Code Attribution</span>
+      <span id="contractDisplay">Contract: 0x···</span>
+    </footer>
+  </div>
+
+  <!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-icon">🛂</div>
+    <div class="success-title">Passport Issued!</div>
+    <p class="success-sub">
+      Welcome to Base, traveler. Your onchain passport has been stamped.<br>
+      The journey begins now.
+    </p>
+    <div>
+      <a href="#" class="share-btn" id="shareBtn" target="_blank">
+        🐦 Share on Farcaster
+      </a>
+      <a href="#" class="share-btn outline" onclick="closeSuccess()">
+        View My Passport
+      </a>
+    </div>
+    <div style="margin-top: 20px; font-size: 11px; color: rgba(245,240,232,0.3); letter-spacing: 0.1em;">
+      TX: <span id="txHashDisplay">—</span>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       SCRIPTS
+       Replace CONTRACT_ADDRESS and BUILDER_CODE with yours
+  ======================================================= -->
+  <script>
+    // ============================================================
+    //  CONFIG — EDIT THESE
+    // ============================================================
+    const CONFIG = {
+      CONTRACT_ADDRESS: "0x51df0dcf53672f233fa1b6a97bcf1da379454b35", // ✅ watchoor 部署的合约
+      BUILDER_CODE:     "bc_ob4toafm",               // ✅ 你的 Builder Code
+      CHAIN_ID:         "0x2105",                     // Base Mainnet = 8453 = 0x2105
+      RPC_URL:          "https://mainnet.base.org",
+      EXPLORER:         "https://basescan.org/tx/",
+    };
+
+    // ERC-8021 data suffix (Builder Code attribution)
+    // Base App 会自动追加；手动追加方式：将 Builder Code UTF-8 编码后 hex 化附加到 calldata
+    function buildDataSuffix(builderCode) {
+      // 将 builder code 字符串转为 hex bytes
+      const bytes = new TextEncoder().encode(builderCode);
+      const hex = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+      // ERC-8021 marker 0xEFEF + hex-encoded builder code string
+      return '0xEFEF' + hex;
+    }
+
+    // Minimal ABI — just the mint function
+    const MINT_ABI_SELECTOR = '0x1249c58b'; // mint() function selector
+
+    // ============================================================
+    //  STATE
+    // ============================================================
+    let walletAddress = null;
+    let mintedCount = 0;
+
+    // ============================================================
+    //  WALLET CONNECTION
+    // ============================================================
+    async function connectWallet() {
+      if (!window.ethereum) {
+        alert('Please install MetaMask or a Web3 wallet!');
+        return;
+      }
+
+      try {
+        // Request accounts
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        walletAddress = accounts[0];
+
+        // Switch to Base Mainnet
+        try {
+          await window.ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: CONFIG.CHAIN_ID }],
+          });
+        } catch (switchError) {
+          // Chain not added yet — add it
+          if (switchError.code === 4902) {
+            await window.ethereum.request({
+              method: 'wallet_addEthereumChain',
+              params: [{
+                chainId: CONFIG.CHAIN_ID,
+                chainName: 'Base Mainnet',
+                nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+                rpcUrls: [CONFIG.RPC_URL],
+                blockExplorerUrls: ['https://basescan.org'],
+              }],
+            });
+          }
+        }
+
+        updateWalletUI(walletAddress);
+        fetchMintedCount();
+
+      } catch (err) {
+        console.error('Connect error:', err);
+      }
+    }
+
+    function updateWalletUI(address) {
+      const short = address.slice(0, 6) + '···' + address.slice(-4);
+      document.getElementById('walletLabel').textContent = short;
+      document.getElementById('holderDisplay').textContent = short;
+      document.getElementById('statusDot').classList.remove('disconnected');
+      document.getElementById('connectBtn').textContent = 'Connected ✓';
+      document.getElementById('connectBtn').disabled = true;
+    }
+
+    // ============================================================
+    //  FETCH MINTED COUNT (simple eth_call totalSupply)
+    // ============================================================
+    async function fetchMintedCount() {
+      try {
+        const result = await window.ethereum.request({
+          method: 'eth_call',
+          params: [{
+            to: CONFIG.CONTRACT_ADDRESS,
+            data: '0x18160ddd', // totalSupply()
+          }, 'latest'],
+        });
+        const count = parseInt(result, 16);
+        mintedCount = count;
+        animateCounter(count);
+      } catch (e) {
+        // ignore — contract may not be deployed yet
+      }
+    }
+
+    function animateCounter(target) {
+      const el = document.getElementById('mintedCount');
+      let current = 0;
+      const step = Math.max(1, Math.floor(target / 30));
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString();
+        if (current >= target) clearInterval(timer);
+      }, 40);
+    }
+
+    // ============================================================
+    //  MINT
+    // ============================================================
+    async function handleMint() {
+      if (!walletAddress) {
+        await connectWallet();
+        if (!walletAddress) return;
+      }
+
+      const btn = document.getElementById('mintBtn');
+      btn.classList.add('loading');
+      btn.textContent = '⏳ Minting...';
+
+      try {
+        // Build calldata: mint() + ERC-8021 data suffix
+        const dataSuffix = buildDataSuffix(CONFIG.BUILDER_CODE);
+        // Append suffix AFTER the function selector
+        const calldata = MINT_ABI_SELECTOR + dataSuffix.replace('0x', '');
+
+        const txHash = await window.ethereum.request({
+          method: 'eth_sendTransaction',
+          params: [{
+            from:  walletAddress,
+            to:    CONFIG.CONTRACT_ADDRESS,
+            data:  calldata,
+            value: '0x0', // Free mint
+          }],
+        });
+
+        showSuccess(txHash);
+
+      } catch (err) {
+        console.error('Mint error:', err);
+        alert('Mint failed: ' + (err.message || err));
+      } finally {
+        btn.classList.remove('loading');
+        btn.innerHTML = '<span class="btn-icon">✈️</span> Mint Your Passport';
+      }
+    }
+
+    // ============================================================
+    //  SUCCESS
+    // ============================================================
+    function showSuccess(txHash) {
+      document.getElementById('txHashDisplay').textContent =
+        txHash.slice(0, 10) + '···' + txHash.slice(-8);
+
+      const farcasterText = encodeURIComponent(
+        `Just minted my Base Traveler Passport ✈️🌐\n\nAn onchain passport on Base Mainnet — free mint!\n\nMint yours: https://base-dev-test05.vercel.app\n\n#Base #OnchainSummer /base-builds`
+      );
+      document.getElementById('shareBtn').href =
+        `https://warpcast.com/~/compose?text=${farcasterText}`;
+
+      document.getElementById('successOverlay').classList.add('show');
+      mintedCount++;
+      animateCounter(mintedCount);
+    }
+
+    function closeSuccess() {
+      document.getElementById('successOverlay').classList.remove('show');
+    }
+
+    // ============================================================
+    //  INIT
+    // ============================================================
+    document.getElementById('contractDisplay').textContent =
+      'Contract: ' + CONFIG.CONTRACT_ADDRESS.slice(0, 8) + '···';
+
+    // Auto-reconnect if already connected
+    if (window.ethereum) {
+      window.ethereum.request({ method: 'eth_accounts' }).then(accounts => {
+        if (accounts.length > 0) {
+          walletAddress = accounts[0];
+          updateWalletUI(walletAddress);
+          fetchMintedCount();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
