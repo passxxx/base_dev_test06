@@ -1,18 +1,26 @@
 {
   "accountAssociation": {
     "header": "eyJmaWQiOjE0NTY0MjQsInR5cGUiOiJjdXN0b2R5Iiwia2V5IjoiMHhBN2YyNzQxQ0VhNzdDMTU1NTA2NTgyZDMyMDhGYWM1NjNENGRDODA3In0",
-    "payload": "eyJkb21haW4iOiJiYXNlLWRldi10ZXN0MDUudmVyY2VsLmFwcCJ9",
-    "signature": "GAxmkirdJu9f5Ll/b3GOXZakC7snEAgdi5D1QBThq/00Jd+9/4b7cUdEljZtxrb4QnX/ZJobs5zDApGOURocFRw="
+    "payload": "eyJkb21haW4iOiJiYXNlLWRldi10ZXN0MDYudmVyY2VsLmFwcCJ9",
+    "signature": "BXFEZ9uO3w9u/knSeGASj70SgIPg/pSdTeo8IUZhVkFSIigF8hKp+R230BwlB1gJjqDlIRNLAGKyN5S6SlsAGhw="
   },
   "frame": {
     "version": "1",
     "name": "Base Traveler Passport",
-    "iconUrl": "https://base-dev-test05.vercel.app/icon.png",
-    "homeUrl": "https://base-dev-test05.vercel.app",
-    "imageUrl": "https://base-dev-test05.vercel.app/image.png",
+    "primaryCategory": "social",
+    "tags": [
+      "nft",
+      "mint",
+      "passport",
+      "base",
+      "onchain"
+    ],
+    "iconUrl": "https://base-dev-test06.vercel.app/icon.png",
+    "homeUrl": "https://base-dev-test06.vercel.app",
+    "imageUrl": "https://base-dev-test06.vercel.app/image.png",
     "buttonTitle": "✈️ Mint Your Passport",
-    "splashImageUrl": "https://base-dev-test05.vercel.app/splash.png",
+    "splashImageUrl": "https://base-dev-test06.vercel.app/splash.png",
     "splashBackgroundColor": "#0A1628",
-    "webhookUrl": "https://base-dev-test05.vercel.app/api/webhook"
+    "webhookUrl": "https://base-dev-test06.vercel.app/api/webhook"
   }
 }
